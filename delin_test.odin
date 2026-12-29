@@ -1,3 +1,5 @@
+// core:testing, which programs that import this package get too, does not compile for js
+#+build !js
 package delin
 
 // odin test delin
