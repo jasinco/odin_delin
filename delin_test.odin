@@ -1,5 +1,6 @@
-// core:testing, which programs that import this package get too, does not compile for js
+// core:testing, which programs that import this package get too, does not compile for these
 #+build !js
+#+build !freestanding
 package delin
 
 // odin test delin

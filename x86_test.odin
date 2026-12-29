@@ -1,4 +1,5 @@
 #+build amd64
+#+build !freestanding
 package delin
 
 @(require) import "core:math/rand"
