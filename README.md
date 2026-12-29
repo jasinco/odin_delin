@@ -63,3 +63,7 @@ end at a page that can't be read, and with too little memory. For the
 
     odin build to_json -out:to_json.bin
     node <delin>/conformance/runner.mjs --decoder ./to_json.bin
+
+## License
+
+[MIT](LICENSE)
