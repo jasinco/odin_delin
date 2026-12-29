@@ -49,11 +49,14 @@ Carry :: struct {
 HAS_AVX2_SCANNER :: ODIN_ARCH == .amd64 && ODIN_OPTIMIZATION_MODE > .Minimal
 
 when HAS_AVX2_SCANNER {
+	// These need the same types as in core:simd/x86: Odin refuses a program that has
+	// both declarations with different ones. The procedures of that package can't be
+	// used here, since only a procedure with AVX2 enabled can inline them, and the
+	// scanner is also compiled without. x86_test.odin checks this.
 	@(default_calling_convention="none")
 	foreign _ {
 		@(link_name="llvm.x86.avx2.pshuf.b")
 		pshufb256 :: proc(table, indices: simd.u8x32) -> simd.u8x32 ---
-		// with the types of core:simd/x86: a program may contain both declarations
 		@(link_name="llvm.x86.pclmulqdq")
 		pclmulqdq :: proc(a, b: simd.i64x2, #const which: u8) -> simd.i64x2 ---
 	}
