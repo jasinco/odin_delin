@@ -17,7 +17,8 @@ if port := delin.get(root, "port"); port != nil do fmt.println(port.value.(i128)
 Use an arena or the temp allocator: there is no destroy. Strings without escapes point into the
 source, so keep it as long as the result.
 
-Written with Odin dev-2026-12; it uses `core:strconv` procedures that older versions don't have.
+Needs Odin dev-2026-12 or later: it uses `core:strconv` procedures that older versions don't have.
+[mise](https://mise.jdx.dev) installs the version in `mise.toml` with `mise install`.
 
 ## How it works
 
