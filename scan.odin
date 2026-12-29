@@ -53,8 +53,9 @@ when HAS_AVX2_SCANNER {
 	foreign _ {
 		@(link_name="llvm.x86.avx2.pshuf.b")
 		pshufb256 :: proc(table, indices: simd.u8x32) -> simd.u8x32 ---
+		// with the types of core:simd/x86: a program may contain both declarations
 		@(link_name="llvm.x86.pclmulqdq")
-		pclmulqdq :: proc(a, b: simd.u64x2, #const which: u8) -> simd.u64x2 ---
+		pclmulqdq :: proc(a, b: simd.i64x2, #const which: u8) -> simd.i64x2 ---
 	}
 
 	use_avx2: bool
@@ -271,7 +272,7 @@ scan_block :: #force_inline proc "contextless" (
 // Bit i of the result is the xor of the bits 0 to i.
 prefix_xor :: #force_inline proc "contextless" (x: u64, $AVX2: bool) -> u64 {
 	when AVX2 {
-		return simd.extract(pclmulqdq({x, 0}, {max(u64), 0}, 0), 0)
+		return u64(simd.extract(pclmulqdq({i64(x), 0}, {-1, 0}, 0), 0))
 	} else {
 		x := x
 		x ~= x << 1
