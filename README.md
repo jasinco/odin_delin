@@ -1,5 +1,7 @@
 # odin_delin
 
+[![CI](https://github.com/jasinco/odin_delin/actions/workflows/ci.yml/badge.svg)](https://github.com/jasinco/odin_delin/actions/workflows/ci.yml)
+
 A fast parser for [DeLiN](https://delin-lang.github.io/delin/) (`.dln`) 0.1.0 in Odin. DeLiN is a
 superset of JSON for configuration: the outer braces, quotes around simple keys and commas between
 lines are optional, `#` starts a comment, `a.b: 1` nests, and lines that start with `\\` are raw text.
@@ -64,6 +66,9 @@ end at a page that can't be read, and with too little memory. For the
 
     odin build to_json -out:to_json.bin
     node <delin>/conformance/runner.mjs --decoder ./to_json.bin
+
+`ci/test.sh` runs all of this and more, as CI does: every optimization mode, the address sanitizer,
+a long fuzz run, the conformance suite, and compiling for other targets. It needs Node and git.
 
 ## License
 

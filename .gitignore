@@ -3,3 +3,4 @@
 *.ll
 *.o
 *.obj
+/build/
